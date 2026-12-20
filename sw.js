@@ -1,4 +1,4 @@
-const CACHE_NAME = 'istanbul-v5';
+const CACHE_NAME = 'istanbul-v6';
 const ASSETS = ['./', './index.html', './manifest.json', 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js', 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap'];
 self.addEventListener('install', event => {console.log('[SW] Installing...');self.skipWaiting();event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS).catch(err => console.warn('[SW] Cache failed:', err))))});
 self.addEventListener('activate', event => {console.log('[SW] Activating...');event.waitUntil(caches.keys().then(names => Promise.all(names.filter(n => n !== CACHE_NAME).map(n => caches.delete(n)))).then(() => self.clients.claim()))});
