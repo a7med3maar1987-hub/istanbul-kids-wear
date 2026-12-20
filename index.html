@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="نظام إدارة فواتير ومخزون ISTANBUL KIDS WEAR">
 <title>ISTANBUL KIDS WEAR — نظام إدارة متكامل</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -31,7 +35,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 input[readonly]{background:#f8fafc;color:var(--text-light)}
 label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
 
-/* Login Screen */
 .login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .login-box{background:#fff;border-radius:var(--radius-xl);padding:40px;width:100%;max-width:420px;box-shadow:var(--shadow-xl);animation:fadeIn .5s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
@@ -43,7 +46,6 @@ label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bott
 .login-box .btn{width:100%;padding:14px;font-size:16px;font-weight:700;margin-top:8px}
 .login-hint{text-align:center;font-size:12px;color:var(--text-light);margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
 
-/* Shell Layout */
 .shell{display:flex;min-height:100vh}
 .sidebar{width:280px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px;overflow-y:auto;box-shadow:var(--shadow-xl)}
 .sidebar-header{padding:20px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:var(--radius-lg);margin-bottom:16px;text-align:center}
@@ -527,6 +529,11 @@ body *{visibility:hidden}
 <div id="printArea"></div>
 
 <script>
+// Service Worker registration for offline support
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(()=>console.log('✅ SW registered')).catch(e=>console.log('SW failed:',e));
+}
+
 'use strict';
 const ROLES={superadmin:{name:'سوبر أدمن',level:3},admin:{name:'أدمن',level:2},user:{name:'موظف',level:1}};
 let CURRENT_USER=null;
@@ -800,7 +807,6 @@ $('printArea').innerHTML=`<div class="print-content"><div class="print-header"><
 window.print();
 }
 
-// ===== جرد العملاء - الميزة الجديدة =====
 function renderClientInventory(){
 const search=normName($('invCliSearch')?$('invCliSearch').value:'');
 const from=$('invCliFrom')?$('invCliFrom').value:'';
