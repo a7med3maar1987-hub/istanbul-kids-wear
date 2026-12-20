@@ -18,6 +18,7 @@ button{font-family:inherit;cursor:pointer;border:none;transition:all .2s}
 input,select,textarea{font-family:inherit;font-size:14px;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--text);outline:none;width:100%}
 input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+
 .login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .login-box{background:#fff;border-radius:24px;padding:40px;width:100%;max-width:420px;box-shadow:0 25px 50px rgba(0,0,0,.25)}
 .login-logo{text-align:center;margin-bottom:32px}
@@ -26,6 +27,7 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .login-logo p{color:var(--text-light);font-size:13px}
 .form-group{margin-bottom:20px}
 .login-hint{text-align:center;font-size:12px;color:var(--text-light);margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+
 .shell{display:flex;min-height:100vh}
 .sidebar{width:280px;background:linear-gradient(180deg,#1e293b,#0f172a);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
 .sidebar-header{padding:20px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:var(--radius-lg);margin-bottom:16px;text-align:center}
@@ -43,13 +45,16 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .user-details .name{font-size:14px;font-weight:700}
 .user-details .role{font-size:11px;color:#94a3b8}
 .user-info button{background:rgba(255,255,255,.1);color:#fff;padding:6px 12px;border-radius:8px;font-size:12px}
+
 .main{flex:1;padding:24px;overflow-x:hidden}
 .topbar{background:#fff;padding:20px 24px;border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border:1px solid var(--border)}
 .topbar h1{font-size:24px;font-weight:900}
 .topbar .subtitle{font-size:13px;color:var(--text-light);margin-top:4px}
+
 .card{background:#fff;border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);margin-bottom:20px;border:1px solid var(--border)}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--border)}
 .card-header h3{font-size:18px;font-weight:700}
+
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:24px}
 .kpi-card{background:#fff;border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:all .3s;border:1px solid var(--border)}
 .kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
@@ -70,21 +75,25 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .kpi-label{font-size:13px;color:var(--text-light);font-weight:600;margin-bottom:8px}
 .kpi-value{font-size:28px;font-weight:900;margin-bottom:4px}
 .kpi-sub{font-size:12px;color:var(--text-light)}
+
 .charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
 .chart-card{background:#fff;border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .chart-card h4{font-size:16px;font-weight:700;margin-bottom:20px}
 .chart-wrap{position:relative;height:300px}
+
 .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:#f8fafc;font-size:12px;font-weight:700;text-align:right;padding:14px 12px;border-bottom:2px solid var(--border)}
 td{padding:12px;border-bottom:1px solid var(--border)}
 tr:hover{background:#f8fafc}
+
 .badge-status{display:inline-block;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700}
 .badge-ok{background:#d1fae5;color:#059669}
 .badge-warn{background:#fef3c7;color:#d97706}
 .badge-bad{background:#fee2e2;color:#dc2626}
 .badge-info{background:#dbeafe;color:#2563eb}
 .badge-purple{background:#ede9fe;color:#4f46e5}
+
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius);font-size:14px;font-weight:600}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.3)}
 .btn-primary:hover{transform:translateY(-2px)}
@@ -95,9 +104,11 @@ tr:hover{background:#f8fafc}
 .btn-lg{padding:14px 28px;font-size:16px}
 .btn-sm{padding:6px 12px;font-size:12px}
 .btn-block{width:100%;justify-content:center}
+
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:flex-end}
 .filter-item{flex:1;min-width:150px}
 .filter-item label{font-size:12px;font-weight:600;color:var(--text-light);margin-bottom:4px}
+
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
 .modal{background:#fff;border-radius:24px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,.25)}
 .modal.wide{max-width:1000px}
@@ -106,17 +117,20 @@ tr:hover{background:#f8fafc}
 .modal-close{background:#f1f5f9;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px}
 .modal-body{padding:24px}
 .modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:8px}
+
 .toast-container{position:fixed;bottom:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
 .toast{background:#fff;padding:14px 20px;border-radius:var(--radius);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;min-width:280px;border-right:4px solid}
 .toast.success{border-right-color:var(--success)}
 .toast.error{border-right-color:var(--danger)}
 .toast.warning{border-right-color:var(--warning)}
+
 .ac{position:relative}
 .ac-list{position:absolute;top:calc(100% + 4px);inset-inline:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);z-index:50;max-height:260px;overflow-y:auto;display:none}
 .ac-list.open{display:block}
 .ac-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
 .ac-item:hover,.ac-item.selected{background:#eef2ff}
 .ac-item:last-child{border-bottom:none}
+
 .client-inventory-card{background:#fff;border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;box-shadow:var(--shadow);border-right:4px solid var(--primary);border:1px solid var(--border)}
 .client-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:2px solid var(--border)}
 .client-avatar{width:64px;height:64px;border-radius:var(--radius);background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:24px}
@@ -129,16 +143,20 @@ tr:hover{background:#f8fafc}
 .stat-box .value.green{color:var(--success)}
 .stat-box .value.blue{color:var(--info)}
 .stat-box .value.orange{color:var(--warning)}
+
 .invoice-item{display:flex;align-items:center;gap:12px;padding:12px;background:#f8fafc;border-radius:var(--radius);margin-bottom:8px;border:1px solid var(--border)}
 .invoice-item:hover{background:#eef2ff}
 .invoice-item .inv-no{font-weight:900;color:var(--primary);min-width:60px}
 .invoice-item .inv-date{color:var(--text-light);font-size:12px}
 .invoice-item .inv-total{margin-inline-start:auto;font-weight:900;color:var(--success)}
+
 .summary-bar{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-radius:var(--radius-lg);padding:24px;margin-bottom:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;box-shadow:var(--shadow-lg)}
 .summary-bar .item{text-align:center}
 .summary-bar .item .label{font-size:12px;opacity:.9;margin-bottom:8px}
 .summary-bar .item .value{font-size:24px;font-weight:900}
+
 @media(max-width:1024px){.shell{flex-direction:column}.sidebar{width:100%;height:auto;position:static}.nav-menu{flex-direction:row;flex-wrap:wrap}.nav-item{flex:1;min-width:140px;justify-content:center}.charts-grid{grid-template-columns:1fr}}
+
 #printFrame{display:none}
 @media print{body *{visibility:hidden !important}#printArea,#printArea *{visibility:visible !important}#printArea{display:block !important;position:fixed;inset:0;background:#fff;z-index:99999}@page{size:A4;margin:12mm}}
 .print-content{padding:20px;color:#000}
@@ -203,7 +221,7 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>رقم الفاتورة</label><input id="invNo" readonly></div>
 <div class="form-group"><label>التاريخ *</label><input id="invDate" type="date"></div>
-<div class="form-group"><label>اسم العميل *</label><div class="ac"><input id="invClient" placeholder="اكتب..." oninput="searchClient(this.value)" onkeydown="acKeyHandler(event,'client')"><div class="ac-list" id="clientSuggestions"></div></div></div>
+<div class="form-group"><label>اسم العميل *</label><div class="ac"><input id="invClient" placeholder="اكتب..." oninput="searchClient(this.value)"><div class="ac-list" id="clientSuggestions"></div></div></div>
 <div class="form-group"><label>الموبايل</label><input id="invMobile" readonly></div>
 </div>
 </div>
@@ -211,7 +229,7 @@ tr:hover{background:#f8fafc}
 <div class="card-header"><h3>البنود</h3><button class="btn btn-success btn-sm" onclick="addInvLine()">➕ إضافة</button></div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>الموديل</th><th>الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead><tbody id="invLines"></tbody></table></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;flex-wrap:wrap;gap:16px">
-<div style="font-size:14px;color:var(--text-light)">💡 Enter للتنقل • ↑↓ للاختيار</div>
+<div style="font-size:14px;color:var(--text-light)">💡 Enter للتنقل</div>
 <div style="background:#f8fafc;padding:20px;border-radius:var(--radius-lg);min-width:280px;border:2px solid var(--border)">
 <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span>الإجمالي:</span><b id="sumSub">0.00</b></div>
 <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span>الخصم %:</span><input id="invDisc" type="number" value="10" min="0" max="100" oninput="calcInv()" style="width:80px;text-align:center"></div>
@@ -269,8 +287,8 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>التاريخ *</label><input id="outDate" type="date"></div>
 <div class="form-group"><label>المرجع</label><input id="outRef"></div>
-<div class="form-group"><label>العميل *</label><div class="ac"><input id="outClient" placeholder="اكتب..." oninput="searchOutClient(this.value)" onkeydown="acKeyHandler(event,'outClient')"><div class="ac-list" id="outClientSuggestions"></div></div></div>
-<div class="form-group"><label>الموديل *</label><div class="ac"><input id="outModel" placeholder="اكتب..." oninput="searchOutModel(this.value)" onkeydown="acKeyHandler(event,'outModel')"><div class="ac-list" id="outModelSuggestions"></div></div></div>
+<div class="form-group"><label>العميل *</label><input id="outClient"></div>
+<div class="form-group"><label>الموديل *</label><input id="outModel"></div>
 <div class="form-group"><label>الكمية *</label><input id="outQty" type="number" min="1"></div>
 <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-primary btn-block" onclick="addMove('out')">💾 حفظ</button></div>
 </div>
@@ -293,8 +311,8 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>التاريخ *</label><input id="inDate" type="date"></div>
 <div class="form-group"><label>المرجع</label><input id="inRef"></div>
-<div class="form-group"><label>الجهة *</label><div class="ac"><input id="inClient" placeholder="اكتب..." oninput="searchInClient(this.value)" onkeydown="acKeyHandler(event,'inClient')"><div class="ac-list" id="inClientSuggestions"></div></div></div>
-<div class="form-group"><label>الموديل *</label><div class="ac"><input id="inModel" placeholder="اكتب..." oninput="searchInModel(this.value)" onkeydown="acKeyHandler(event,'inModel')"><div class="ac-list" id="inModelSuggestions"></div></div></div>
+<div class="form-group"><label>الجهة *</label><input id="inClient"></div>
+<div class="form-group"><label>الموديل *</label><input id="inModel"></div>
 <div class="form-group"><label>الكمية *</label><input id="inQty" type="number" min="1"></div>
 <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-primary btn-block" onclick="addMove('in')">💾 حفظ</button></div>
 </div>
@@ -424,7 +442,6 @@ tr:hover{background:#f8fafc}
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <button class="btn btn-danger" id="btnFactoryReset" onclick="factoryReset()">🗑️ تصفير</button>
 <button class="btn btn-primary" onclick="$('newSheetInput').click()">📥 استيراد شيت</button>
-<button class="btn btn-warning" onclick="resetAllUsers()">🔄 إعادة تعيين المستخدمين</button>
 </div>
 <input type="file" id="newSheetInput" accept=".xlsx,.xlsm,.xls" style="display:none" onchange="pickNewSheet(this)">
 </div>
@@ -460,8 +477,7 @@ function toast(msg,type='success'){const t=document.createElement('div');t.class
 
 function confirmBox(title,msg,onOk){const overlay=document.createElement('div');overlay.className='modal-overlay';overlay.innerHTML=`<div class="modal"><div class="modal-header"><h3>${esc(title)}</h3><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button></div><div class="modal-body">${msg}</div><div class="modal-footer"><button class="btn btn-danger" id="cfOk">تأكيد</button><button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">إلغاء</button></div></div>`;document.body.appendChild(overlay);$('cfOk').onclick=()=>{overlay.remove();onOk()}}
 
-// ===== قاعدة بيانات جديدة تماماً =====
-const DB_NAME='istanbul_kids_final',DB_VER=1;
+const DB_NAME='istanbul_kids_wear_v12',DB_VER=12;
 let _db=null;
 function dbOpen(){if(_db)return Promise.resolve(_db);return new Promise((res,rej)=>{const rq=indexedDB.open(DB_NAME,DB_VER);rq.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains('clients'))db.createObjectStore('clients',{keyPath:'id',autoIncrement:true});if(!db.objectStoreNames.contains('models'))db.createObjectStore('models',{keyPath:'id',autoIncrement:true});if(!db.objectStoreNames.contains('invoices'))db.createObjectStore('invoices',{keyPath:'id',autoIncrement:true});if(!db.objectStoreNames.contains('moves'))db.createObjectStore('moves',{keyPath:'id',autoIncrement:true});if(!db.objectStoreNames.contains('meta'))db.createObjectStore('meta',{keyPath:'k'});if(!db.objectStoreNames.contains('users'))db.createObjectStore('users',{keyPath:'id',autoIncrement:true});if(!db.objectStoreNames.contains('audit_logs'))db.createObjectStore('audit_logs',{keyPath:'id',autoIncrement:true})};rq.onsuccess=()=>{_db=rq.result;res(_db)};rq.onerror=()=>rej(rq.error)})}
 function tx(store,mode,fn){return dbOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction(store,mode);const s=t.objectStore(store);const out=fn(s);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error)}))}
@@ -475,64 +491,11 @@ async function dbBulkPut(st,arr){const db=await dbOpen();return new Promise((res
 async function logAction(action,entity,entityId,details,oldValue='',newValue=''){try{const user=CURRENT_USER||{id:0,username:'النظام',role:'system'};const log={userId:user.id,userName:user.username||'—',userRole:user.role||'system',action,entity,entityId:String(entityId||''),details:details||'',oldValue:oldValue||'',newValue:newValue||'',timestamp:nowStamp()};await dbAdd('audit_logs',log);S.audit_logs.push(log);updateAuditBadge()}catch(e){console.error(e)}}
 function updateAuditBadge(){const el=$('badgeAudit');if(el)el.textContent=S.audit_logs.length}
 
-// ===== تهيئة المستخدمين - يحذف القدام ويعمل super جديد =====
-async function initDefaultUsers(){
-  const users=await dbAll('users');
-  // لو في مستخدمين قدام، امسحهم
-  if(users.length>0){
-    const hasSuper=users.find(u=>u.username==='super');
-    if(!hasSuper){
-      for(const u of users){await dbDel('users',u.id)}
-      S.users=[];
-    }
-  }
-  // لو مفيش super، اعمل واحد جديد
-  if(S.users.length===0){
-    const sa={id:1,username:'super',name:'السوبر أدمن',passwordHash:await sha256('1234'),role:'superadmin',active:1,createdAt:nowStamp()};
-    await dbPut('users',sa);
-    S.users.push(sa);
-    await logAction('إضافة','users',sa.id,'إنشاء السوبر أدمن');
-  }
-}
-
-// ===== إعادة تعيين المستخدمين (زر في الإعدادات) =====
-async function resetAllUsers(){
-  if(!isSuperAdmin()){toast('🚫 السوبر أدمن فقط','error');return}
-  confirmBox('إعادة تعيين المستخدمين','⚠️ سيتم مسح كل المستخدمين وعمل super جديد. متأكد؟',async()=>{
-    const users=await dbAll('users');
-    for(const u of users){await dbDel('users',u.id)}
-    S.users=[];
-    const sa={id:1,username:'super',name:'السوبر أدمن',passwordHash:await sha256('1234'),role:'superadmin',active:1,createdAt:nowStamp()};
-    await dbPut('users',sa);
-    S.users.push(sa);
-    await logAction('إعادة تعيين','users',sa.id,'إعادة تعيين المستخدمين');
-    toast('✅ تم إعادة التعيين — المستخدم: super / الباسورد: 1234','success');
-    renderUsers();
-  })
-}
+async function initDefaultUsers(){const users=await dbAll('users');if(users.length===0){const sa={id:1,username:'super',name:'السوبر أدمن',passwordHash:await sha256('1234'),role:'superadmin',active:1,createdAt:nowStamp()};await dbPut('users',sa);S.users.push(sa);await logAction('إضافة','users',sa.id,'إنشاء السوبر أدمن')}}
 
 function renderLoginScreen(){$('loginUser').value='';$('loginPass').value='';$('loginErr').textContent='';setTimeout(()=>$('loginUser').focus(),100)}
 
-async function doLogin(){
-  const username=$('loginUser').value.trim().toLowerCase();
-  const password=$('loginPass').value;
-  const err=$('loginErr');
-  if(!username||!password){err.textContent='⚠️ ادخل البيانات';return}
-  const user=S.users.find(u=>u.username.toLowerCase()===username);
-  if(!user){err.textContent='❌ المستخدم غير موجود';return}
-  const hash=await sha256(password);
-  if(hash!==user.passwordHash){err.textContent='❌ الباسورد غلط';return}
-  if(user.active===0){err.textContent='⛔ الحساب معطل';return}
-  CURRENT_USER=user;
-  localStorage.setItem('currentUser',JSON.stringify({id:user.id,username:user.username,role:user.role,name:user.name}));
-  await logAction('دخول','users',user.id,'تسجيل دخول: '+user.username);
-  $('loginScreen').style.display='none';
-  $('appShell').style.display='flex';
-  renderUserInfo();
-  applyPermissions();
-  toast('👋 أهلاً '+user.name,'success');
-  go('dash');
-}
+async function doLogin(){const username=$('loginUser').value.trim().toLowerCase();const password=$('loginPass').value;const err=$('loginErr');if(!username||!password){err.textContent='⚠️ ادخل البيانات';return}const user=S.users.find(u=>u.username.toLowerCase()===username);if(!user){err.textContent='❌ المستخدم غير موجود';return}const hash=await sha256(password);if(hash!==user.passwordHash){await logAction('دخول فاشل','users',user.id,'محاولة دخول فاشلة');err.textContent='❌ الباسورد غلط';return}if(user.active===0){err.textContent='⛔ الحساب معطل';return}CURRENT_USER=user;localStorage.setItem('currentUser',JSON.stringify({id:user.id,username:user.username,role:user.role,name:user.name}));await logAction('دخول','users',user.id,'تسجيل دخول: '+user.username);$('loginScreen').style.display='none';$('appShell').style.display='flex';renderUserInfo();applyPermissions();toast('👋 أهلاً '+user.name,'success');go('dash')}
 
 function renderUserInfo(){if(!CURRENT_USER)return;const colors=['#6366f1','#ec4899','#10b981','#f59e0b','#ef4444','#14b8a6'];const color=colors[CURRENT_USER.id%colors.length];$('userInfo').innerHTML=`<div class="user-avatar" style="background:${color}">${esc(CURRENT_USER.name.charAt(0))}</div><div class="user-details"><div class="name">${esc(CURRENT_USER.name)}</div><div class="role">${ROLES[CURRENT_USER.role].name}</div></div><button class="btn btn-sm btn-secondary" onclick="doLogout()">خروج</button>`}
 
@@ -553,22 +516,7 @@ function normName(s){let t=String(s||'').toLowerCase();t=t.replace(/[٠-٩]/g,d=
 function normPhone(p){let d=String(p||'').replace(/[٠-٩]/g,x=>AR_DIGITS[x]).replace(/\D/g,'');if(d.startsWith('002'))d=d.slice(3);else if(d.startsWith('20')&&d.length>=12)d=d.slice(2);if(d.length===10&&d.startsWith('1'))d='0'+d;return d}
 function cleanNameForClient(s){return String(s||'').trim().replace(/^(مرتجع|مرتجعات)\s+/,'').replace(/\s+(مرتجع|مرتجعات)$/,'').trim()}
 
-async function boot(){
-  const[clients,models,invoices,moves,metaRows,users,audit_logs]=await Promise.all(['clients','models','invoices','moves','meta','users','audit_logs'].map(async(st)=>{try{return await dbAll(st)}catch(e){return[]}}));
-  S.clients=clients;S.invoices=invoices;S.moves=moves;
-  S.models=models.map(m=>({...m,mid:String(m.mid)}));
-  S.users=users;S.audit_logs=audit_logs;
-  S.meta={...DEFAULT_META};
-  metaRows.forEach(r=>S.meta[r.k]=r.v);
-  S.meta.autoPostOut=Number(S.meta.autoPostOut??1)===1?1:0;
-  await initDefaultUsers();
-  if(!S.meta.seeded&&typeof SEED!=='undefined'&&SEED&&S.clients.length===0&&S.models.length===0)await runSeed();
-  const saved=localStorage.getItem('currentUser');
-  if(saved){try{const u=JSON.parse(saved);const real=S.users.find(x=>x.id===u.id);if(real&&real.active!==0)CURRENT_USER=real}catch(e){}}
-  recomputeNextIds();updateAuditBadge();
-  if(!CURRENT_USER){$('loginScreen').style.display='flex';$('appShell').style.display='none';renderLoginScreen()}
-  else{$('loginScreen').style.display='none';$('appShell').style.display='flex';renderUserInfo();applyPermissions();refreshBadges();renderAll();go(location.hash?location.hash.slice(1):'dash')}
-}
+async function boot(){const[clients,models,invoices,moves,metaRows,users,audit_logs]=await Promise.all(['clients','models','invoices','moves','meta','users','audit_logs'].map(async(st)=>{try{return await dbAll(st)}catch(e){return[]}}));S.clients=clients;S.invoices=invoices;S.moves=moves;S.models=models.map(m=>({...m,mid:String(m.mid)}));S.users=users;S.audit_logs=audit_logs;S.meta={...DEFAULT_META};metaRows.forEach(r=>S.meta[r.k]=r.v);S.meta.autoPostOut=Number(S.meta.autoPostOut??1)===1?1:0;await initDefaultUsers();if(!S.meta.seeded&&typeof SEED!=='undefined'&&SEED&&S.clients.length===0&&S.models.length===0)await runSeed();const saved=localStorage.getItem('currentUser');if(saved){try{const u=JSON.parse(saved);const real=S.users.find(x=>x.id===u.id);if(real&&real.active!==0)CURRENT_USER=real}catch(e){}}recomputeNextIds();updateAuditBadge();if(!CURRENT_USER){$('loginScreen').style.display='flex';$('appShell').style.display='none';renderLoginScreen()}else{$('loginScreen').style.display='none';$('appShell').style.display='flex';renderUserInfo();applyPermissions();refreshBadges();renderAll();go(location.hash?location.hash.slice(1):'dash')}}
 
 async function runSeed(){if(!SEED)return;toast('⏳ جاري الترحيل...','warning');const sd=SEED;S.clients=sd.clients.map((c,i)=>({id:i+1,name:c.name,phone:c.phone||'',notes:c.notes||'',createdAt:nowStamp()}));S.models=sd.models.map((m,i)=>({id:i+1,mid:String(m.id),name:m.name,price:Number(m.price)||0,opening:Number(sd.opening[m.id]||0)}));S.moves=[];S.invoices=[];S.meta.nextInvoice=sd.settings.nextInvoice||96;S.meta={...DEFAULT_META,...sd.settings,seeded:true};await saveAllStores();await logAction('ترحيل','system','seed','ترحيل بيانات');toast('✅ تم','success')}
 
@@ -607,7 +555,7 @@ async function renderSettingsGate(){if(!isAdminOrAbove()){$('settingsGate').inne
 
 async function unlockSettings(){const pass=$('settingsPassInput').value;if(!pass){$('settingsPassErr').textContent='اكتب الباسورد';return}const hash=await sha256(pass);const superAdmin=S.users.find(u=>u.role==='superadmin');if(!superAdmin||hash!==superAdmin.passwordHash){$('settingsPassErr').textContent='❌ غلط';return}settingsUnlocked=true;await logAction('فتح','settings',0,'فتح الإعدادات');renderSettingsGate();toast('🔓 تم','success')}
 
-function saveSettings(){const oldData={...S.meta};S.meta.company=$('setCompany').value.trim()||'ISTANBUL KIDS WEAR';S.meta.owner=$('setOwner').value.trim();S.meta.phone=$('setPhone').value.trim();S.meta.nextInvoice=Math.max(1,Number($('setNextInv').value)||1);S.meta.discountDefault=Math.min(100,Math.max(0,Number($('setDisc').value)||0));S.meta.autoPostOut=Number($('setAutoPost').value);for(const k of['company','owner','phone','nextInvoice','discountDefault','autoPostOut'])dbPut('meta',{k,v:S.meta[k]});await logAction('تعديل','settings','meta','تعديل إعدادات',JSON.stringify(oldData),JSON.stringify(S.meta));toast('✅ تم','success')}
+async function saveSettings(){const oldData={...S.meta};S.meta.company=$('setCompany').value.trim()||'ISTANBUL KIDS WEAR';S.meta.owner=$('setOwner').value.trim();S.meta.phone=$('setPhone').value.trim();S.meta.nextInvoice=Math.max(1,Number($('setNextInv').value)||1);S.meta.discountDefault=Math.min(100,Math.max(0,Number($('setDisc').value)||0));S.meta.autoPostOut=Number($('setAutoPost').value);for(const k of['company','owner','phone','nextInvoice','discountDefault','autoPostOut'])await dbPut('meta',{k,v:S.meta[k]});await logAction('تعديل','settings','meta','تعديل إعدادات',JSON.stringify(oldData),JSON.stringify(S.meta));toast('✅ تم','success')}
 
 function fillSettings(){$('setCompany').value=S.meta.company;$('setOwner').value=S.meta.owner;$('setPhone').value=S.meta.phone;$('setNextInv').value=S.meta.nextInvoice;$('setDisc').value=S.meta.discountDefault;$('setAutoPost').value=String(S.meta.autoPostOut??1);const lb=S.meta.lastBackup;$('lastBackupTxt').textContent=(lb&&!isNaN(new Date(lb).getTime()))?new Date(lb).toLocaleString('ar-EG'):'لا يوجد'}
 
@@ -712,7 +660,7 @@ function downloadFile(name,content,mime){const blob=new Blob([content],{type:mim
 function downloadCsv(rows,name){const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');downloadFile(name,csv,'text/csv;charset=utf-8');toast('📄 تم','success')}
 function exportTableCsv(kind){if(kind==='clients'){const rows=[['العميل','الموبايل']];S.clients.forEach(c=>rows.push([c.name,c.phone]));downloadCsv(rows,'العملاء.csv')}else if(kind==='models'){const rows=[['الموديل','الصنف','السعر']];S.models.forEach(m=>rows.push([m.mid,m.name,m.price]));downloadCsv(rows,'التعريف.csv')}else if(kind==='invoices'){const rows=[['#','التاريخ','العميل','الصافي']];S.invoices.forEach(i=>rows.push([i.no,i.date,i.clientName,i.total]));downloadCsv(rows,'الفواتير.csv')}else if(kind==='out'||kind==='in'){const list=S.moves.filter(v=>v.dir===kind);const rows=[['التاريخ','الجهة','الموديل','الكمية','مدققة']];list.forEach(v=>rows.push([v.date,v.party,v.model,v.qty,v.verified?'نعم':'لا']));downloadCsv(rows,kind==='out'?'المنصرف.csv':'الوارد.csv')}}
 
-function backupJson(){const data={app:'istanbul-kids-wear',version:7,exportedAt:nowStamp(),meta:S.meta,clients:S.clients,models:S.models,invoices:S.invoices,moves:S.moves,users:S.users,audit_logs:S.audit_logs};downloadFile('نسخة_'+todayISO()+'.json',JSON.stringify(data,null,1),'application/json');S.meta.lastBackup=nowStamp();dbPut('meta',{k:'lastBackup',v:S.meta.lastBackup});$('lastBackupTxt').textContent=new Date(S.meta.lastBackup).toLocaleString('ar-EG');toast('💾 تم','success')}
+function backupJson(){const data={app:'istanbul-kids-wear',version:6,exportedAt:nowStamp(),meta:S.meta,clients:S.clients,models:S.models,invoices:S.invoices,moves:S.moves,users:S.users,audit_logs:S.audit_logs};downloadFile('نسخة_'+todayISO()+'.json',JSON.stringify(data,null,1),'application/json');S.meta.lastBackup=nowStamp();dbPut('meta',{k:'lastBackup',v:S.meta.lastBackup});$('lastBackupTxt').textContent=new Date(S.meta.lastBackup).toLocaleString('ar-EG');toast('💾 تم','success')}
 
 function restoreJson(input){const f=input.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(d.app!=='istanbul-kids-wear')throw 0;confirmBox('استعادة','استبدال كل البيانات؟',async()=>{const oldData={clients:S.clients.length,models:S.models.length,invoices:S.invoices.length};S.meta={...DEFAULT_META,...(d.meta||{})};S.clients=d.clients||[];S.models=(d.models||[]).map(m=>({...m,mid:String(m.mid)}));S.invoices=d.invoices||[];S.moves=d.moves||[];S.users=d.users||[];S.audit_logs=d.audit_logs||[];await saveAllStores();recomputeNextIds();refreshBadges();renderAll();fillSettings();await logAction('استعادة','system','restore',`استعادة نسخة (${oldData.clients} عميل، ${oldData.models} موديل، ${oldData.invoices} فاتورة)`,'',JSON.stringify(oldData));toast('✅ تم','success')},'استعادة',false)}catch{toast('ملف غير صالح','error')}input.value=''};rd.readAsText(f)}
 
@@ -726,47 +674,6 @@ function stripClientMarkers(s){let t=String(s||'').trim();const a=t.replace(/^م
 function parseWorkbookSeed(wb){const aoa=ws=>ws?XLSX.utils.sheet_to_json(ws,{header:1,defval:null}):[];const models=[];const seen=new Set();aoa(findSheet(wb,['التعريف'])).forEach((row,i)=>{if(i===0)return;const mid=row&&row[0]!=null?String(row[0]).trim():'';const name=row&&row[1]!=null?String(row[1]).trim():'';if(!mid||!name||seen.has(mid))return;seen.add(mid);models.push({id:mid,name,price:Number(row[2])||0})});const opening={};aoa(findSheet(wb,['رصيد_افتتاحي_محفوظ','افتتاحي'])).forEach((row,i)=>{if(i===0)return;const mid=row&&row[0]!=null?String(row[0]).trim():'';if(!mid)return;opening[mid]=Number(row[1])||0});const readMoves=ws=>{const out=[];aoa(ws).forEach((row,i)=>{if(i===0)return;const model=row&&row[3]!=null?String(row[3]).trim():'';const qty=Number(row&&row[5])||0;if(!model||!qty)return;out.push({date:isoDateCell(row[0]),ref:row[1]!=null?String(row[1]).trim():'',party:row[2]!=null?String(row[2]).trim():'',model,qty})});return out};const inward=readMoves(findSheet(wb,['الوارد']));const outward=readMoves(findSheet(wb,['حركة المنصرف','المنصرف']));const clients=[];const cseen=new Set();[...outward.map(r=>r.party),...inward.map(r=>r.party)].forEach(raw=>{if(!raw)return;const base=stripClientMarkers(raw);if(!base||base.startsWith('من ')||base.startsWith('سحب ')||base.startsWith('مرتجع'))return;if(cseen.has(base))return;cseen.add(base);clients.push({name:base,phone:'',notes:''})});let maxRef=0;outward.forEach(r=>{const n=parseInt(r.ref,10);if(!isNaN(n)&&n>maxRef)maxRef=n});return{models,opening,inward,outward,clients,nextInvoice:maxRef?maxRef+1:1}}
 function showSheetPreview(parsed,fileName){const overlay=document.createElement('div');overlay.className='modal-overlay';overlay.innerHTML=`<div class="modal"><div class="modal-header"><h3>📥 معاينة — ${esc(fileName)}</h3><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button></div><div class="modal-body"><div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:var(--radius);padding:12px;margin-bottom:16px;font-size:13px">ℹ️ الاستيراد هيستبدل كل البيانات</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><div class="stat-box"><div class="label">🏷️ الموديلات</div><div class="value">${fmtN(parsed.models.length)}</div></div><div class="stat-box"><div class="label">👥 العملاء</div><div class="value">${fmtN(parsed.clients.length)}</div></div><div class="stat-box"><div class="label">📥 الوارد</div><div class="value">${fmtN(parsed.inward.length)}</div></div><div class="stat-box"><div class="label">📤 المنصرف</div><div class="value">${fmtN(parsed.outward.length)}</div></div></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="applySheetImport()">✅ استيراد</button><button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">إلغاء</button></div></div>`;document.body.appendChild(overlay);window._sheetParsed=parsed}
 async function applySheetImport(){const parsed=window._sheetParsed;if(!parsed)return;toast('⏳ جاري الاستيراد...','warning');const oldData={clients:S.clients.length,models:S.models.length};S.clients=parsed.clients.map((c,i)=>({id:i+1,name:c.name,phone:c.phone||'',notes:c.notes||'',createdAt:nowStamp()}));S.models=parsed.models.map((m,i)=>({id:i+1,mid:String(m.id),name:m.name,price:Number(m.price)||0,opening:Number(parsed.opening[m.id]||0)}));const cmap={};S.clients.forEach(c=>cmap[normName(c.name)]=c.id);const clientIdOf=raw=>cmap[normName(cleanNameForClient(raw))]||null;S.moves=[];let mvId=1;parsed.inward.forEach(r=>S.moves.push({id:mvId++,dir:'in',date:r.date||'',ref:String(r.ref||''),party:r.party||'',clientId:clientIdOf(r.party||''),model:String(r.model),modelName:(parsed.models.find(x=>x.id===r.model)||{}).name||'',qty:Number(r.qty)||0,invoiceId:null,src:'excel',verified:false}));parsed.outward.forEach(r=>S.moves.push({id:mvId++,dir:'out',date:r.date||'',ref:String(r.ref||''),party:r.party||'',clientId:clientIdOf(r.party||''),model:String(r.model),modelName:(parsed.models.find(x=>x.id===r.model)||{}).name||'',qty:Number(r.qty)||0,invoiceId:null,src:'excel',verified:false}));S.invoices=[];S.meta.nextInvoice=parsed.nextInvoice||1;S.meta.seeded=true;await saveAllStores();recomputeNextIds();refreshBadges();renderAll();fillSettings();document.querySelector('.modal-overlay')?.remove();window._sheetParsed=null;await logAction('استيراد','system','import',`استيراد شيت (${parsed.models.length} موديل، ${parsed.clients.length} عميل)`,JSON.stringify(oldData),`${parsed.models.length} موديل، ${parsed.clients.length} عميل`);toast('✅ تم','success')}
-
-// ===== التنقل بالأسهم في القوائم المنسدلة =====
-let acState={};
-function acKeyHandler(ev,type){
-if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
-ev.preventDefault();
-const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
-if(!listId)return;
-const list=$(listId);
-if(!list||!list.classList.contains('open'))return;
-const items=list.querySelectorAll('.ac-item');
-if(items.length===0)return;
-let idx=acState[listId]?.selectedIndex??-1;
-if(ev.key==='ArrowDown')idx=(idx+1)%items.length;
-else idx=(idx-1+items.length)%items.length;
-items.forEach((it,i)=>it.classList.toggle('selected',i===idx));
-acState[listId]={...acState[listId],selectedIndex:idx};
-items[idx].scrollIntoView({block:'nearest'});
-}else if(ev.key==='Enter'){
-const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
-if(!listId)return;
-const list=$(listId);
-if(!list||!list.classList.contains('open'))return;
-const items=list.querySelectorAll('.ac-item');
-const idx=acState[listId]?.selectedIndex??-1;
-if(idx>=0&&items[idx]){items[idx].click();ev.preventDefault()}
-}else if(ev.key==='Escape'){
-const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
-if(listId&&$(listId)){$(listId).classList.remove('open');acState[listId]={selectedIndex:-1}}
-}
-}
-
-function searchOutClient(val){const q=normName(val);const box=$('outClientSuggestions');if(!q||!val){box.classList.remove('open');box.style.display='none';acState['outClientSuggestions']={selectedIndex:-1};return}const hits=S.clients.filter(c=>normName(c.name).includes(q)).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['outClientSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((c,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="selectOutClient(${c.id})"><b>${esc(c.name)}</b></div>`).join('');box.classList.add('open');box.style.display='block';acState['outClientSuggestions']={selectedIndex:-1}}
-function selectOutClient(id){const c=clientById(id);if(!c)return;$('outClient').value=c.name;$('outClientSuggestions').classList.remove('open');$('outClientSuggestions').style.display='none';acState['outClientSuggestions']={selectedIndex:-1}}
-
-function searchOutModel(val){const q=String(val||'').trim().toLowerCase();const box=$('outModelSuggestions');if(!q){box.classList.remove('open');box.style.display='none';acState['outModelSuggestions']={selectedIndex:-1};return}const hits=S.models.filter(m=>m.mid.toLowerCase().includes(q)||normName(m.name).includes(normName(q))).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['outModelSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((m,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="selectOutModel('${esc(m.mid)}')"><b>${esc(m.mid)}</b> — ${esc(m.name)}</div>`).join('');box.classList.add('open');box.style.display='block';acState['outModelSuggestions']={selectedIndex:-1}}
-function selectOutModel(mid){const m=MODEL(mid);if(!m)return;$('outModel').value=m.mid;$('outModelSuggestions').classList.remove('open');$('outModelSuggestions').style.display='none';acState['outModelSuggestions']={selectedIndex:-1}}
-
-function searchInClient(val){const q=normName(val);const box=$('inClientSuggestions');if(!q||!val){box.classList.remove('open');box.style.display='none';acState['inClientSuggestions']={selectedIndex:-1};return}const hits=S.clients.filter(c=>normName(c.name).includes(q)).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['inClientSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((c,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="$('inClient').value='${esc(c.name).replace(/'/g,"\\'")}';$('inClientSuggestions').classList.remove('open');$('inClientSuggestions').style.display='none'"><b>${esc(c.name)}</b></div>`).join('');box.classList.add('open');box.style.display='block';acState['inClientSuggestions']={selectedIndex:-1}}
-
-function searchInModel(val){const q=String(val||'').trim().toLowerCase();const box=$('inModelSuggestions');if(!q){box.classList.remove('open');box.style.display='none';acState['inModelSuggestions']={selectedIndex:-1};return}const hits=S.models.filter(m=>m.mid.toLowerCase().includes(q)||normName(m.name).includes(normName(q))).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['inModelSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((m,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="$('inModel').value='${esc(m.mid)}';$('inModelSuggestions').classList.remove('open');$('inModelSuggestions').style.display='none'"><b>${esc(m.mid)}</b> — ${esc(m.name)}</div>`).join('');box.classList.add('open');box.style.display='block';acState['inModelSuggestions']={selectedIndex:-1}}
 
 boot().then(()=>{fillSettings()}).catch(err=>{document.body.innerHTML='<div style="padding:40px;text-align:center"><h2>خطأ</h2><pre style="color:red">'+String(err)+'</pre></div>'});
 </script>
