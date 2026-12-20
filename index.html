@@ -221,7 +221,7 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>رقم الفاتورة</label><input id="invNo" readonly></div>
 <div class="form-group"><label>التاريخ *</label><input id="invDate" type="date"></div>
-<div class="form-group"><label>اسم العميل *</label><div class="ac"><input id="invClient" placeholder="اكتب..." oninput="searchClient(this.value)"><div class="ac-list" id="clientSuggestions"></div></div></div>
+<div class="form-group"><label>اسم العميل *</label><div class="ac"><input id="invClient" placeholder="اكتب..." oninput="searchClient(this.value)" onkeydown="acKeyHandler(event,'client')"><div class="ac-list" id="clientSuggestions"></div></div></div>
 <div class="form-group"><label>الموبايل</label><input id="invMobile" readonly></div>
 </div>
 </div>
@@ -229,7 +229,7 @@ tr:hover{background:#f8fafc}
 <div class="card-header"><h3>البنود</h3><button class="btn btn-success btn-sm" onclick="addInvLine()">➕ إضافة</button></div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>الموديل</th><th>الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead><tbody id="invLines"></tbody></table></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;flex-wrap:wrap;gap:16px">
-<div style="font-size:14px;color:var(--text-light)">💡 Enter للتنقل</div>
+<div style="font-size:14px;color:var(--text-light)">💡 Enter للتنقل • ↑↓ للاختيار</div>
 <div style="background:#f8fafc;padding:20px;border-radius:var(--radius-lg);min-width:280px;border:2px solid var(--border)">
 <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span>الإجمالي:</span><b id="sumSub">0.00</b></div>
 <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span>الخصم %:</span><input id="invDisc" type="number" value="10" min="0" max="100" oninput="calcInv()" style="width:80px;text-align:center"></div>
@@ -287,8 +287,8 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>التاريخ *</label><input id="outDate" type="date"></div>
 <div class="form-group"><label>المرجع</label><input id="outRef"></div>
-<div class="form-group"><label>العميل *</label><input id="outClient"></div>
-<div class="form-group"><label>الموديل *</label><input id="outModel"></div>
+<div class="form-group"><label>العميل *</label><div class="ac"><input id="outClient" placeholder="اكتب..." oninput="searchOutClient(this.value)" onkeydown="acKeyHandler(event,'outClient')"><div class="ac-list" id="outClientSuggestions"></div></div></div>
+<div class="form-group"><label>الموديل *</label><div class="ac"><input id="outModel" placeholder="اكتب..." oninput="searchOutModel(this.value)" onkeydown="acKeyHandler(event,'outModel')"><div class="ac-list" id="outModelSuggestions"></div></div></div>
 <div class="form-group"><label>الكمية *</label><input id="outQty" type="number" min="1"></div>
 <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-primary btn-block" onclick="addMove('out')">💾 حفظ</button></div>
 </div>
@@ -311,8 +311,8 @@ tr:hover{background:#f8fafc}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <div class="form-group"><label>التاريخ *</label><input id="inDate" type="date"></div>
 <div class="form-group"><label>المرجع</label><input id="inRef"></div>
-<div class="form-group"><label>الجهة *</label><input id="inClient"></div>
-<div class="form-group"><label>الموديل *</label><input id="inModel"></div>
+<div class="form-group"><label>الجهة *</label><div class="ac"><input id="inClient" placeholder="اكتب..." oninput="searchInClient(this.value)" onkeydown="acKeyHandler(event,'inClient')"><div class="ac-list" id="inClientSuggestions"></div></div></div>
+<div class="form-group"><label>الموديل *</label><div class="ac"><input id="inModel" placeholder="اكتب..." oninput="searchInModel(this.value)" onkeydown="acKeyHandler(event,'inModel')"><div class="ac-list" id="inModelSuggestions"></div></div></div>
 <div class="form-group"><label>الكمية *</label><input id="inQty" type="number" min="1"></div>
 <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-primary btn-block" onclick="addMove('in')">💾 حفظ</button></div>
 </div>
@@ -488,11 +488,7 @@ const dbDel=(st,k)=>tx(st,'readwrite',s=>s.delete(k));
 const dbClear=st=>tx(st,'readwrite',s=>s.clear());
 async function dbBulkPut(st,arr){const db=await dbOpen();return new Promise((res,rej)=>{const t=db.transaction(st,'readwrite');const s=t.objectStore(st);arr.forEach(o=>s.put(o));t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 
-// ===== تسجيل كل إجراء مع القيم القديمة والجديدة =====
-async function logAction(action,entity,entityId,details,oldValue='',newValue=''){
-try{const user=CURRENT_USER||{id:0,username:'النظام',role:'system'};
-const log={userId:user.id,userName:user.username||'—',userRole:user.role||'system',action,entity,entityId:String(entityId||''),details:details||'',oldValue:oldValue||'',newValue:newValue||'',timestamp:nowStamp()};
-await dbAdd('audit_logs',log);S.audit_logs.push(log);updateAuditBadge()}catch(e){console.error(e)}}
+async function logAction(action,entity,entityId,details,oldValue='',newValue=''){try{const user=CURRENT_USER||{id:0,username:'النظام',role:'system'};const log={userId:user.id,userName:user.username||'—',userRole:user.role||'system',action,entity,entityId:String(entityId||''),details:details||'',oldValue:oldValue||'',newValue:newValue||'',timestamp:nowStamp()};await dbAdd('audit_logs',log);S.audit_logs.push(log);updateAuditBadge()}catch(e){console.error(e)}}
 function updateAuditBadge(){const el=$('badgeAudit');if(el)el.textContent=S.audit_logs.length}
 
 async function initDefaultUsers(){const users=await dbAll('users');if(users.length===0){const sa={id:1,username:'super',name:'السوبر أدمن',passwordHash:await sha256('1234'),role:'superadmin',active:1,createdAt:nowStamp()};await dbPut('users',sa);S.users.push(sa);await logAction('إضافة','users',sa.id,'إنشاء السوبر أدمن')}}
@@ -678,6 +674,47 @@ function stripClientMarkers(s){let t=String(s||'').trim();const a=t.replace(/^م
 function parseWorkbookSeed(wb){const aoa=ws=>ws?XLSX.utils.sheet_to_json(ws,{header:1,defval:null}):[];const models=[];const seen=new Set();aoa(findSheet(wb,['التعريف'])).forEach((row,i)=>{if(i===0)return;const mid=row&&row[0]!=null?String(row[0]).trim():'';const name=row&&row[1]!=null?String(row[1]).trim():'';if(!mid||!name||seen.has(mid))return;seen.add(mid);models.push({id:mid,name,price:Number(row[2])||0})});const opening={};aoa(findSheet(wb,['رصيد_افتتاحي_محفوظ','افتتاحي'])).forEach((row,i)=>{if(i===0)return;const mid=row&&row[0]!=null?String(row[0]).trim():'';if(!mid)return;opening[mid]=Number(row[1])||0});const readMoves=ws=>{const out=[];aoa(ws).forEach((row,i)=>{if(i===0)return;const model=row&&row[3]!=null?String(row[3]).trim():'';const qty=Number(row&&row[5])||0;if(!model||!qty)return;out.push({date:isoDateCell(row[0]),ref:row[1]!=null?String(row[1]).trim():'',party:row[2]!=null?String(row[2]).trim():'',model,qty})});return out};const inward=readMoves(findSheet(wb,['الوارد']));const outward=readMoves(findSheet(wb,['حركة المنصرف','المنصرف']));const clients=[];const cseen=new Set();[...outward.map(r=>r.party),...inward.map(r=>r.party)].forEach(raw=>{if(!raw)return;const base=stripClientMarkers(raw);if(!base||base.startsWith('من ')||base.startsWith('سحب ')||base.startsWith('مرتجع'))return;if(cseen.has(base))return;cseen.add(base);clients.push({name:base,phone:'',notes:''})});let maxRef=0;outward.forEach(r=>{const n=parseInt(r.ref,10);if(!isNaN(n)&&n>maxRef)maxRef=n});return{models,opening,inward,outward,clients,nextInvoice:maxRef?maxRef+1:1}}
 function showSheetPreview(parsed,fileName){const overlay=document.createElement('div');overlay.className='modal-overlay';overlay.innerHTML=`<div class="modal"><div class="modal-header"><h3>📥 معاينة — ${esc(fileName)}</h3><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button></div><div class="modal-body"><div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:var(--radius);padding:12px;margin-bottom:16px;font-size:13px">ℹ️ الاستيراد هيستبدل كل البيانات</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><div class="stat-box"><div class="label">🏷️ الموديلات</div><div class="value">${fmtN(parsed.models.length)}</div></div><div class="stat-box"><div class="label">👥 العملاء</div><div class="value">${fmtN(parsed.clients.length)}</div></div><div class="stat-box"><div class="label">📥 الوارد</div><div class="value">${fmtN(parsed.inward.length)}</div></div><div class="stat-box"><div class="label">📤 المنصرف</div><div class="value">${fmtN(parsed.outward.length)}</div></div></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="applySheetImport()">✅ استيراد</button><button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">إلغاء</button></div></div>`;document.body.appendChild(overlay);window._sheetParsed=parsed}
 async function applySheetImport(){const parsed=window._sheetParsed;if(!parsed)return;toast('⏳ جاري الاستيراد...','warning');const oldData={clients:S.clients.length,models:S.models.length};S.clients=parsed.clients.map((c,i)=>({id:i+1,name:c.name,phone:c.phone||'',notes:c.notes||'',createdAt:nowStamp()}));S.models=parsed.models.map((m,i)=>({id:i+1,mid:String(m.id),name:m.name,price:Number(m.price)||0,opening:Number(parsed.opening[m.id]||0)}));const cmap={};S.clients.forEach(c=>cmap[normName(c.name)]=c.id);const clientIdOf=raw=>cmap[normName(cleanNameForClient(raw))]||null;S.moves=[];let mvId=1;parsed.inward.forEach(r=>S.moves.push({id:mvId++,dir:'in',date:r.date||'',ref:String(r.ref||''),party:r.party||'',clientId:clientIdOf(r.party||''),model:String(r.model),modelName:(parsed.models.find(x=>x.id===r.model)||{}).name||'',qty:Number(r.qty)||0,invoiceId:null,src:'excel',verified:false}));parsed.outward.forEach(r=>S.moves.push({id:mvId++,dir:'out',date:r.date||'',ref:String(r.ref||''),party:r.party||'',clientId:clientIdOf(r.party||''),model:String(r.model),modelName:(parsed.models.find(x=>x.id===r.model)||{}).name||'',qty:Number(r.qty)||0,invoiceId:null,src:'excel',verified:false}));S.invoices=[];S.meta.nextInvoice=parsed.nextInvoice||1;S.meta.seeded=true;await saveAllStores();recomputeNextIds();refreshBadges();renderAll();fillSettings();document.querySelector('.modal-overlay')?.remove();window._sheetParsed=null;await logAction('استيراد','system','import',`استيراد شيت (${parsed.models.length} موديل، ${parsed.clients.length} عميل)`,JSON.stringify(oldData),`${parsed.models.length} موديل، ${parsed.clients.length} عميل`);toast('✅ تم','success')}
+
+// ===== التنقل بالأسهم في القوائم المنسدلة =====
+let acState={};
+function acKeyHandler(ev,type){
+if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+ev.preventDefault();
+const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
+if(!listId)return;
+const list=$(listId);
+if(!list||!list.classList.contains('open'))return;
+const items=list.querySelectorAll('.ac-item');
+if(items.length===0)return;
+let idx=acState[listId]?.selectedIndex??-1;
+if(ev.key==='ArrowDown')idx=(idx+1)%items.length;
+else idx=(idx-1+items.length)%items.length;
+items.forEach((it,i)=>it.classList.toggle('selected',i===idx));
+acState[listId]={...acState[listId],selectedIndex:idx};
+items[idx].scrollIntoView({block:'nearest'});
+}else if(ev.key==='Enter'){
+const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
+if(!listId)return;
+const list=$(listId);
+if(!list||!list.classList.contains('open'))return;
+const items=list.querySelectorAll('.ac-item');
+const idx=acState[listId]?.selectedIndex??-1;
+if(idx>=0&&items[idx]){items[idx].click();ev.preventDefault()}
+}else if(ev.key==='Escape'){
+const listId=type==='client'?'clientSuggestions':type==='outClient'?'outClientSuggestions':type==='outModel'?'outModelSuggestions':type==='inClient'?'inClientSuggestions':type==='inModel'?'inModelSuggestions':null;
+if(listId&&$(listId)){$(listId).classList.remove('open');acState[listId]={selectedIndex:-1}}
+}
+}
+
+function searchOutClient(val){const q=normName(val);const box=$('outClientSuggestions');if(!q||!val){box.classList.remove('open');box.style.display='none';acState['outClientSuggestions']={selectedIndex:-1};return}const hits=S.clients.filter(c=>normName(c.name).includes(q)).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['outClientSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((c,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="selectOutClient(${c.id})"><b>${esc(c.name)}</b></div>`).join('');box.classList.add('open');box.style.display='block';acState['outClientSuggestions']={selectedIndex:-1}}
+function selectOutClient(id){const c=clientById(id);if(!c)return;$('outClient').value=c.name;$('outClientSuggestions').classList.remove('open');$('outClientSuggestions').style.display='none';acState['outClientSuggestions']={selectedIndex:-1}}
+
+function searchOutModel(val){const q=String(val||'').trim().toLowerCase();const box=$('outModelSuggestions');if(!q){box.classList.remove('open');box.style.display='none';acState['outModelSuggestions']={selectedIndex:-1};return}const hits=S.models.filter(m=>m.mid.toLowerCase().includes(q)||normName(m.name).includes(normName(q))).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['outModelSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((m,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="selectOutModel('${esc(m.mid)}')"><b>${esc(m.mid)}</b> — ${esc(m.name)}</div>`).join('');box.classList.add('open');box.style.display='block';acState['outModelSuggestions']={selectedIndex:-1}}
+function selectOutModel(mid){const m=MODEL(mid);if(!m)return;$('outModel').value=m.mid;$('outModelSuggestions').classList.remove('open');$('outModelSuggestions').style.display='none';acState['outModelSuggestions']={selectedIndex:-1}}
+
+function searchInClient(val){const q=normName(val);const box=$('inClientSuggestions');if(!q||!val){box.classList.remove('open');box.style.display='none';acState['inClientSuggestions']={selectedIndex:-1};return}const hits=S.clients.filter(c=>normName(c.name).includes(q)).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['inClientSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((c,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="$('inClient').value='${esc(c.name).replace(/'/g,"\\'")}';$('inClientSuggestions').classList.remove('open');$('inClientSuggestions').style.display='none'"><b>${esc(c.name)}</b></div>`).join('');box.classList.add('open');box.style.display='block';acState['inClientSuggestions']={selectedIndex:-1}}
+
+function searchInModel(val){const q=String(val||'').trim().toLowerCase();const box=$('inModelSuggestions');if(!q){box.classList.remove('open');box.style.display='none';acState['inModelSuggestions']={selectedIndex:-1};return}const hits=S.models.filter(m=>m.mid.toLowerCase().includes(q)||normName(m.name).includes(normName(q))).slice(0,8);if(hits.length===0){box.innerHTML='<div class="ac-item mut">لا نتائج</div>';box.classList.add('open');box.style.display='block';acState['inModelSuggestions']={selectedIndex:-1};return}box.innerHTML=hits.map((m,i)=>`<div class="ac-item" data-idx="${i}" onmousedown="$('inModel').value='${esc(m.mid)}';$('inModelSuggestions').classList.remove('open');$('inModelSuggestions').style.display='none'"><b>${esc(m.mid)}</b> — ${esc(m.name)}</div>`).join('');box.classList.add('open');box.style.display='block';acState['inModelSuggestions']={selectedIndex:-1}}
 
 boot().then(()=>{fillSettings()}).catch(err=>{document.body.innerHTML='<div style="padding:40px;text-align:center"><h2>خطأ</h2><pre style="color:red">'+String(err)+'</pre></div>'});
 </script>

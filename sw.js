@@ -1,4 +1,4 @@
-const CACHE_NAME = 'istanbul-v4';
+const CACHE_NAME = 'istanbul-v5';
 const ASSETS = [
   './',
   './index.html',
