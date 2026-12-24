@@ -1,14 +1,23 @@
 {
-  "name": "ISTANBUL KIDS WEAR",
+  "name": "ISTANBUL KIDS WEAR — النظام الاحترافي",
   "short_name": "ISTANBUL",
-  "description": "نظام إدارة فواتير ومخزون",
+  "description": "نظام احترافي متكامل: فواتير بيع ومرتجعات، مخزون، عملاء، تقارير — يعمل أونلاين وأوفلاين",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#667eea",
+  "background_color": "#1e1b4b",
   "theme_color": "#6366f1",
   "orientation": "any",
   "lang": "ar",
   "dir": "rtl",
-  "icons": [{"src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>", "sizes": "192x192 512x512", "type": "image/svg+xml"}],
-  "categories": ["business", "productivity"]
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 24 24&#39; fill=&#39;%236366f1&#39;><path d=&#39;M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z&#39;/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity"
+  ]
 }
